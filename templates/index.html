@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0620">
+  <title>Para ti, {{ nombre }} 💌</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💌</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <!-- Fondo: universo, constelaciones y corazones flotantes -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <!-- Capa de partículas (toques y lluvia de abrazos) -->
+  <canvas id="fx" aria-hidden="true"></canvas>
+
+  <!-- Pantalla de entrada: sobre cerrado -->
+  <section id="intro" class="intro">
+    <p class="intro__to">Para: <span>{{ nombre }}</span></p>
+    <button id="envelope" class="envelope" type="button" aria-label="Abrir el sobre">
+      <span class="envelope__back"></span>
+      <span class="envelope__letter">
+        <span class="envelope__letter-heart">❤</span>
+      </span>
+      <span class="envelope__front"></span>
+      <span class="envelope__flap"></span>
+      <span class="envelope__seal">💗</span>
+    </button>
+    <p class="intro__cta">Ábreme 💌</p>
+  </section>
+
+  <!-- Mensaje principal -->
+  <main id="message" class="message" hidden>
+    <div class="card">
+      <h1 class="card__title">Para ti, {{ nombre }}</h1>
+      <p class="card__text">
+        <span id="typed"></span><span class="caret" aria-hidden="true"></span>
+      </p>
+      <p id="signature" class="card__signature">Con todo mi cariño 💖</p>
+    </div>
+
+    <button id="hug" class="hug-btn" type="button">
+      Toca aquí si necesitas un abrazo 🤗
+    </button>
+  </main>
+
+  <!-- Control de música -->
+  <button id="music" class="music-btn" type="button" aria-label="Pausar música" hidden>
+    <span class="music-btn__icon" aria-hidden="true">⏸</span>
+  </button>
+
+  <audio id="song" src="{{ url_for('static', filename=cancion) }}" loop preload="auto"></audio>
+
+  <script>
+    window.MENSAJE = {{ mensaje | tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
