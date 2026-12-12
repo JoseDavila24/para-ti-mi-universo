@@ -223,6 +223,9 @@
 
     sctx.globalAlpha = 1;
 
+    // Jardín de flores (crece después de abrir el sobre)
+    if (window.Garden) window.Garden.draw(sctx, t);
+
     // Corazones flotantes que suben
     for (let i = 0; i < floaters.length; i++) {
       const f = floaters[i];
@@ -331,6 +334,7 @@
       skyCanvas.resize();
       fxCanvas.resize();
       buildSky();
+      if (window.Garden && !message.hidden) window.Garden.build(W, H, gardenCeiling());
     }, 150);
   });
 
@@ -355,6 +359,10 @@
   const song = document.getElementById("song");
 
   const TEXT = window.MENSAJE || "";
+
+  function gardenCeiling() {
+    return hugBtn.getBoundingClientRect().bottom + 12;
+  }
 
   function updateMusicButton() {
     const playing = !song.paused;
@@ -430,6 +438,11 @@
       message.hidden = false;
       musicBtn.hidden = false;
       updateMusicButton();
+      // El jardín crece en el espacio libre debajo del mensaje
+      if (window.Garden) {
+        window.Garden.build(W, H, gardenCeiling());
+        window.Garden.start(performance.now());
+      }
       setTimeout(() => {
         typeWriter(TEXT, typed, () => {
           caret.classList.add("is-done");

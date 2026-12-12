@@ -6,6 +6,7 @@ Una pequeña página web (mobile-first) hecha con cariño para Alondra.
 - Música de fondo en loop con botón para pausar/reanudar
 - Mensaje con efecto máquina de escribir
 - Cielo con estrellas, constelaciones, estrellas fugaces y corazones flotantes
+- Jardín de flores que crecen desde abajo, florecen y sueltan luciérnagas
 - Explosión de corazones al tocar la pantalla
 - Botón "Toca aquí si necesitas un abrazo" con lluvia de corazones
 
