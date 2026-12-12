@@ -14,6 +14,8 @@ def index():
         nombre="Alondra",
         mensaje="Eres una gran mujer, te mando ánimos para tu día de hoy",
         cancion="audio/cancion.mp3",
+        # Segundo en el que empieza la canción (el coro). 0 = desde el principio.
+        inicio_cancion=41,
     )
 
 

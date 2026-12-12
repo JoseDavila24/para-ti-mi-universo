@@ -371,8 +371,20 @@
     musicBtn.classList.toggle("is-playing", playing);
   }
 
+  // Saltar al coro. En iOS hay que esperar a que se carguen los metadatos.
+  const START_AT = Number(window.INICIO_CANCION) || 0;
+  function seekToChorus() {
+    if (!START_AT) return;
+    const go = () => {
+      if (song.duration && START_AT < song.duration) song.currentTime = START_AT;
+    };
+    if (song.readyState >= 1) go();
+    else song.addEventListener("loadedmetadata", go, { once: true });
+  }
+
   function playSong() {
     song.volume = 0;
+    seekToChorus();
     const p = song.play();
     if (p && p.catch) {
       p.catch(() => {
